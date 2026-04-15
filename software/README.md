@@ -2,6 +2,12 @@ software: installing toolchain and running software
 required: os - linux, arch- x86
 
 1. Create docker container for installing toolchain 
+docker build --platform=linux/amd64 -t riscv32i-env .
+riscv32-unknown-elf-objdump -d $(SRC).elf
+docker run -it \
+  --name riscv_dev \
+  -v $(pwd):/workspace \
+  riscv32i-env
 ```docker run -it --name my_x86_container -v my_data:/data ubuntu:22.04 bash```
 
 then update the system
@@ -47,3 +53,27 @@ verify and set path:
  ls /opt/riscv32i/bin
  export PATH=/opt/riscv32i/bin:$PATH
  ```
+
+# now the path is set and compiler installed, create a process for conversion of c file to hex file 
+ install hexdump to convert elf to hex 
+ ```
+ apt update
+apt install bsdmainutils -y
+```
+```
+ riscv32-unknown-elf-objcopy -O binary test.elf test.bin
+ hexdump -v -e '1/4 "%08x\n"' test.bin > test.hex
+ 1/4 "%08x\n"
+ ```
+
+👉 Read:
+```
+1/4 → 4 bytes at a time (32-bit instruction)
+%08x → print as 8-digit hex
+\n → new line per instruction
+```
+
+
+build script .sh file or make: 
+
+

@@ -7,3 +7,7 @@ all:
 
 clean:
 	rm -f *.elf *.bin *.hex
+
+
+
+riscv32-unknown-elf-objdump -d $(SRC).elf
